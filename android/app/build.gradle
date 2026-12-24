@@ -1,0 +1,53 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+
+    // Flutter Gradle Plugin Android va Kotlin pluginlaridan keyin yozilishi kerak.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace = "com.example.lesson2"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    defaultConfig {
+        applicationId = "com.example.lesson2"
+
+        minSdkVersion = flutter.minSdkVersion
+        targetSdk = 35
+
+        versionCode = 1
+        versionName = "1.0"
+    }
+
+    buildTypes {
+        release {
+            // Hozircha test APK uchun debug key ishlatiladi.
+            // Play Store uchun keyinchalik release keystore qo‘shiladi.
+            signingConfig = signingConfigs.debug
+
+            // Release APK hajmini kamaytiradi.
+            minifyEnabled true
+            shrinkResources true
+
+            // ML Kit va R8 uchun ProGuard qoidalari.
+            proguardFiles getDefaultProguardFile(
+                    "proguard-android-optimize.txt"
+            ), "proguard-rules.pro"
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}

@@ -1,0 +1,39 @@
+# Flutter generated files
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+
+# IDE
+.idea/
+*.iml
+
+# Android generated files
+android/.kotlin/
+android/hs_err_pid*
+android/replay_pid*
+
+# Logs
+*.log
+
+# Local configuration
+android/local.properties
+.env
+.env.*
+
+# Coverage
+coverage/
+# Java diagnostic files
+*.hprof
+*.log
+android/.gradle/
+android/.kotlin/
+
+
+# Secrets
+.env
+.env.*
+!.env.example
+
